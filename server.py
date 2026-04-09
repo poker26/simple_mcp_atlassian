@@ -18,6 +18,8 @@ jira_sess = requests.Session()
 jira_sess.headers.update({"Accept": "application/json", "Content-Type": "application/json", "User-Agent": "MCP-Cursor/1.0"})
 if JIRA_USER and JIRA_PAT:
     jira_sess.headers["Authorization"] = f"Basic {base64.b64encode(f'{JIRA_USER}:{JIRA_PAT}'.encode()).decode()}"
+elif JIRA_PAT:
+    jira_sess.headers["Authorization"] = f"Bearer {JIRA_PAT}"
 
 confl_sess = requests.Session()
 confl_sess.headers.update({"Accept": "application/json", "Content-Type": "application/json", "User-Agent": "MCP-Cursor/1.0"})
