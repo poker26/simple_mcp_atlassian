@@ -1,0 +1,14 @@
+services:
+  mcp-atlassian:
+    build: .
+    container_name: mcp-atlassian
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /etc/resolv.conf:/etc/resolv.conf:ro
+    env_file: .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

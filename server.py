@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 logging.basicConfig(stream=sys.stderr, level=logging.INFO, format='%(levelname)s: %(message)s')
 load_dotenv()
-mcp = FastMCP("atlassian-dc")
+mcp = FastMCP("atlassian-dc", host=os.environ.get("MCP_HOST", "0.0.0.0"), port=int(os.environ.get("MCP_PORT", "8001")))
 
 JIRA_URL = os.environ["JIRA_BASE_URL"].rstrip("/")
 CONFLUENCE_URL = os.environ["CONFLUENCE_BASE_URL"].rstrip("/")
@@ -160,4 +160,5 @@ def confluence_update_page(page_id: str, new_content: str, title: str = None) ->
         return {"status": "success", "id": page_id, "version": payload["version"]["number"]}
     except Exception as e: return {"error": str(e)}
 
-if __name__ == "__main__": mcp.run()
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")

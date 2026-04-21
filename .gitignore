@@ -1,5 +1,16 @@
-﻿.env
+# Секреты
+.env
+.env.local
+
+# Резервные копии
+*.orig
+*.bak
+
+# Python
 .venv/
+venv/
 __pycache__/
 *.pyc
+
+# OS
 .DS_Store
